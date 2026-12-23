@@ -149,7 +149,7 @@ async function submit(form, action) {
 
 function rows() {
   const values = Wedding.invitations().map(invite => ({
-    ...invite, ...Wedding.reply(invite), path:'#i=' + Wedding.encode(invite)
+    ...invite, ...Wedding.reply(invite), path:'?card=3#i=' + Wedding.encode(invite)
   }));
   values.push({greeting:'Дорогой вайбкодер и бармен Илюха!',path:'/',guests:['Илюха']});
   return values;
@@ -206,7 +206,7 @@ $('#show').onclick = () => {
   if (!options.reportValidity()) return;
   try {
     Wedding.write('preview',{event:draft(),until:Date.now()+3600000});
-    window.open(base+'#preview','_blank','noopener,noreferrer');
+    window.open(base+'?view=3#preview','_blank','noopener,noreferrer');
   } catch(err) { options.querySelector('[role=alert]').textContent = err.message; }
 };
 
