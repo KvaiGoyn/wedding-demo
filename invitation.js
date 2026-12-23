@@ -2,7 +2,48 @@
 
 const $ = selector => document.querySelector(selector);
 const state = JSON.parse($('#data').textContent);
-const info = state.event;
+let info = state.event;
+let personal;
+const shared = location.hash.startsWith('#i=');
+const preview = location.hash === '#preview';
+if (shared || preview) {
+  try {
+    if (shared) {
+      personal = Wedding.card(Wedding.decode(location.hash.slice(3)));
+      Object.assign(state, personal);
+      try {
+        const mine = Wedding.invitations().find(r=>r.id===personal.id);
+        if (mine && JSON.stringify(mine) === JSON.stringify(personal)) {
+          state.answers = Wedding.reply(mine)?.answers || null;
+          state.saveHere = true;
+        }
+      } catch {}
+    } else {
+      const draft = Wedding.read('preview',null);
+      if (!draft || draft.until < Date.now()) throw new Error();
+      info = Wedding.event(draft.event);
+    }
+  } catch {
+    document.querySelector('main').textContent = preview ? 'Откройте предпросмотр из панели в этом браузере.' : 'Ссылка повреждена. Попросите прислать её ещё раз.';
+    throw new Error('Invalid invitation');
+  }
+  // Internal anchors must not replace the personalized fragment.
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    link.addEventListener('click', e=>{
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      target.scrollIntoView();
+      if (target.id === 'reply') target.querySelector('input,button')?.focus({preventScroll:true});
+    });
+  }
+}
+const published = preview ? Promise.resolve(info) : Wedding.published().then(data=>data.event).catch(()=>info);
+const clip = personal ? './greeting.mp4' : $('#film').dataset.src;
+$('#film').src = clip;
+$('#filmError a').href = clip;
+$('#hello').textContent = state.greeting;
+$('#opening').classList.toggle('long-title', state.greeting.length > 38);
+if (state.saveHere) $('#localInfo').textContent = 'Ответ будет виден в демоверсии панели на этом устройстве.';
 const node = (tag, text, className) => {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -34,8 +75,6 @@ function until(iso, zone, now = new Date()) {
 }
 
 function details() {
-  showText('#hello', state.greeting);
-  $('#opening').classList.toggle('long-title', state.greeting.length > 38);
   $('#wishes').hidden = !info.wishes;
   $('#time').textContent = info.time;
   $('#weddingDate').textContent = info.date ? formatDate(info.date) : 'Начало';
@@ -72,6 +111,22 @@ function details() {
       $('#palette').append(item);
     }
   }
+  if (info.album) {
+    $('#album').href = info.album;
+    $('#photos').hidden = false;
+    const script = document.createElement('script');
+    script.src = './qrcode.js';
+    script.onload = () => {
+      try {
+        const code = window.qrcode(0,'M');
+        code.addData(new URL(info.album).href);
+        code.make();
+        $('#qr').src = code.createDataURL(5,20);
+        $('#qr').hidden = false;
+      } catch {}
+    };
+    document.head.append(script);
+  }
   if (info.deadline) showText('#deadline','Ждём ответ до ' + formatDate(info.deadline) + '.');
 }
 
@@ -82,7 +137,7 @@ function setupFilm() {
   const playback = $('#playback');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let started = false;
-  let autoAdvance = !reduce.matches && !location.hash && !state.answers;
+  let autoAdvance = !reduce.matches && (!location.hash || shared || preview) && !state.answers;
   let resume = !reduce.matches;
   let visible = false;
   let timer;
@@ -296,7 +351,7 @@ $('#cancel').onclick = () => {
   drawForm(false);
   $('#edit').focus();
 };
-// Demo answers stay in this page until it is reloaded.
+// Only a locally created example can update this browser’s demo list.
 form.onsubmit = ev => {
   ev.preventDefault();
   const results = controls.map(read => read());
@@ -305,11 +360,21 @@ form.onsubmit = ev => {
     firstError.invalid.focus();
     return;
   }
-  state.answers = results.map(r => r.answer);
+  const answers = results.map(r => r.answer);
+  if (state.saveHere) {
+    try { Wedding.write('reply:' + personal.id,{answers,updated:new Date().toISOString()}); }
+    catch (error) { $('#replyError').textContent = error.message; return; }
+  }
+  state.answers = answers;
+  $('#replyError').textContent = '';
   drawForm(false);
   $('#thanks').focus({preventScroll:true});
   $('#reply').scrollIntoView({block:'nearest'});
 };
-details();
 setupFilm();
-drawForm(true);
+drawForm(!state.answers);
+published.then(value=>{
+  info = value;
+  details();
+  $('#deadline').hidden = $('#form').hidden || !info.deadline;
+});

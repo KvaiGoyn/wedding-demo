@@ -267,3 +267,4 @@ legend {float:left;padding:9px 16px 9px 0;max-width:calc(100% - 238px);font-size
   #hello {font-size:clamp(26px,8.2vw,52px)}
 }
 #reply #localInfo {font-size:13px;color:var(--muted);margin:10px auto 0}
+#address,#dress,#hint,#agenda,.part li {overflow-wrap:anywhere}

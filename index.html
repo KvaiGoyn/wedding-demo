@@ -7,7 +7,7 @@
   <title>Евгений и Светлана · Приглашение на свадьбу</title>
   <meta name="description" content="Евгений и Светлана приглашают вас на свадьбу.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="theme-color" content="#111e2a">
   <meta property="og:title" content="Евгений и Светлана · Приглашение на свадьбу">
   <meta property="og:description" content="Будем счастливы провести этот день вместе с вами.">
@@ -18,9 +18,10 @@
   <link rel="preload" href="./fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/names.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./base.css?v=2">
-  <link rel="stylesheet" href="./invitation.css?v=2">
-  <script type="application/json" id="data">{"greeting":"Дорогой вайбкодер и бармен Илюха!","guests":["Илюха"],"answers":null,"event":{"date":"2027-04-24","deadline":"2027-03-31","time":"15:45","zone":"Europe/Moscow","address":"Наб Реки мойки 60В","hint":"Вход с улицы","venue":"РЭС СПЭЙС","route":"https://yandex.ru/maps/2/saint-petersburg/?ll=30.315078%2C59.931148&mode=poi&poi%5Bpoint%5D=30.314885%2C59.931105&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D146447728390&z=18.29","album":"","dress":"Что нибудь","wishes":true,"palette":[{"name":"Оранжевый","hex":"#ff6200"}],"agenda":[{"time":"17:00","name":"Сбор"},{"time":"18:00","name":"Основная часть"},{"time":"19:00","name":"Туса"}]},"drinkLimit":1000}</script>
-  <script defer src="./invitation.js"></script>
+  <link rel="stylesheet" href="./invitation.css?v=3">
+  <script type="application/json" id="data">{"greeting":"Дорогой вайбкодер и бармен Илюха!","guests":["Илюха"],"answers":null,"drinkLimit":1000,"event":{"date":"2027-04-24","deadline":"2027-03-31","time":"15:45","zone":"Europe/Moscow","address":"Наб Реки мойки 60В","hint":"Вход с улицы","venue":"РЭС СПЭЙС","route":"https://yandex.ru/maps/2/saint-petersburg/?ll=30.315078%2C59.931148&mode=poi&poi%5Bpoint%5D=30.314885%2C59.931105&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D146447728390&z=18.29","album":"","dress":"Что нибудь","wishes":true,"palette":[{"name":"Оранжевый","hex":"#ff6200"}],"agenda":[{"time":"17:00","name":"Сбор"},{"time":"18:00","name":"Основная часть"},{"time":"19:00","name":"Туса"}]}}</script>
+  <script defer src="./wedding.js?v=3"></script>
+  <script defer src="./invitation.js?v=3"></script>
   <script defer src="./moments.js"></script>
 </head>
 <body>
@@ -40,7 +41,7 @@
   <main>
     <section class="film" id="opening" aria-label="Свадебное приглашение">
       <div class="wings" aria-hidden="true"></div>
-      <video id="film" playsinline preload="auto" poster="./images/opening.webp" src="./invitation.mp4?v=2" aria-label="Евгений стучит в экран, Светлана запрыгивает ему на спину"></video>
+      <video id="film" playsinline preload="auto" poster="./images/opening.webp" data-src="./invitation.mp4?v=2" aria-label="Евгений стучит в экран, Светлана запрыгивает ему на спину"></video>
       <div class="shade" aria-hidden="true"></div>
       <div id="lights" aria-hidden="true"></div>
       <svg id="knock" viewBox="-110 -110 220 220" aria-hidden="true">
@@ -104,6 +105,7 @@
           <form id="form" novalidate autocomplete="off">
             <div id="people"></div>
             <button type="submit" class="button primary" id="submit" aria-describedby="localInfo"><svg class="icon" aria-hidden="true"><use href="#letter"/></svg><span>Проверить ответ</span></button>
+            <p id="replyError" role="alert"></p>
             <p id="localInfo">В демоверсии ответ виден только вам.</p>
             <button type="button" class="textLink" id="cancel" hidden>Отмена</button>
           </form>

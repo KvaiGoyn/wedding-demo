@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свадьба · Гости и настройки</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="../images/mark.svg">
+  <link rel="stylesheet" href="../base.css?v=2">
+  <link rel="stylesheet" href="./admin.css?v=3">
+  <script defer src="../wedding.js?v=3"></script>
+  <script defer src="./admin.js?v=3"></script>
+</head>
+<body>
+ <header class="paper"><div class="wrap">
+  <h1>Евгений и Светлана</h1>
+  <div class="row share"><button class="textLink copyDemo" type="button">Скопировать ссылку</button>
+  <a class="button outline" id="preview" target="_blank" rel="noopener noreferrer">Открыть приглашение</a></div>
+ </div></header>
+ <main class="wrap">
+  <p id="loadError" role="alert"></p>
+  <div id="panel" hidden>
+   <p class="note">Сайт обновляется по прежней ссылке. Подтвердите публикацию на компьютере организатора.</p>
+   <div class="tabs">
+    <button class="tab" id="toGuests" aria-pressed="false" aria-controls="guests">Гости</button>
+    <button class="tab" id="toEvent" aria-pressed="true" aria-controls="config">Настройки свадьбы</button>
+   </div>
+   <section id="guests" hidden>
+    <div class="heading"><h2>Приглашения</h2><button class="button primary" id="add" aria-expanded="false" aria-controls="invite">Создать приглашение</button></div>
+    <form id="invite" hidden>
+     <label>Обращение<input required name="greeting" type="text" maxlength="180" placeholder="Дорогие Анна и Максим!"></label>
+     <label>Гости, по одному в строке<textarea name="guests" rows="3" required placeholder="Анна&#10;Максим"></textarea></label>
+     <p class="note">В новых приглашениях обращение появится на экране. Музыка и стук останутся.</p>
+     <div class="row"><button class="button primary">Создать ссылку</button><button type="button" class="textLink" id="cancel">Отменить</button></div>
+     <p role="alert"></p>
+    </form>
+    <p class="note">Демоверсия. Список и ответы хранятся только в этом браузере.</p>
+    <p id="notice" role="status"></p>
+    <div class="row tools"><p id="totals"></p>
+     <button id="refresh" class="textLink">Обновить</button>
+     <button class="textLink" id="csv">Скачать CSV</button>
+    </div>
+    <div id="list"></div>
+    <h3>Пример с голосом Жени</h3>
+    <div id="demo"></div>
+   </section>
+   <section id="config">
+    <div class="heading"><h2>Настройки свадьбы</h2><a class="textLink" href="#dresscode">К дресс-коду</a></div>
+    <form id="settings">
+     <fieldset>
+       <legend>Дата и программа</legend>
+       <div class="columns">
+        <label>День свадьбы<input name="date" type="date"></label>
+        <label>Начало<input name="time" type="time" required></label>
+        <label>Часовой пояс<input name="zone" type="text" required list="zones"></label>
+        <datalist id="zones"></datalist>
+        <label>Когда ждём ответ<input name="deadline" type="date"></label>
+       </div>
+       <label>Остальная программа, по событию в строке<textarea name="agenda" rows="3" placeholder="17:00 Церемония&#10;18:00 Ужин"></textarea></label>
+     </fieldset>
+     <fieldset>
+       <legend>Место и маршрут</legend>
+       <div class="columns">
+        <label>Название площадки<input name="venue" type="text" maxlength="200"></label>
+        <label>Адрес<input name="address" type="text" maxlength="200"></label>
+       </div>
+       <label>Ссылка на карту<input name="route" type="url" pattern="https://.+" placeholder="https://" maxlength="700"></label>
+       <label>Подсказка для гостей<input name="hint" type="text" maxlength="700"></label>
+     </fieldset>
+     <fieldset id="dresscode">
+       <legend>Дресс-код</legend>
+       <label>Что надеть<textarea name="dress" rows="2" maxlength="700"></textarea></label>
+       <div id="palette"></div>
+       <button type="button" id="addColor" class="textLink">Добавить цвет</button>
+     </fieldset>
+     <fieldset>
+       <legend>Пожелания и фотографии</legend>
+       <label class="inline"><input name="wishes" type="checkbox">Показывать пожелания о цветах и подарках</label>
+       <label>Ссылка на альбом для фото и видео гостей<input name="album" type="url" pattern="https://.+" placeholder="https://" maxlength="700"></label>
+       <p class="note">Если указать ссылку, в приглашении появятся кнопка и QR-код.</p>
+     </fieldset>
+     <div class="row save"><button class="button primary">Опубликовать на сайте</button>
+       <button class="textLink" type="button" id="show">Предпросмотр</button>
+       <button class="textLink copyDemo" type="button">Скопировать ссылку</button>
+       <p role="status"></p><p role="alert"></p>
+     </div>
+    </form>
+   </section>
+  </div>
+ </main>
+</body>
+</html>
