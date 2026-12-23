@@ -1,7 +1,6 @@
 @font-face {
   font-family:GreatVibes; font-weight:400; font-display:swap;
-  src:url(./fonts/great-vibes-cyrillic-400-normal.woff2) format('woff2');
-  unicode-range:U+0400-052F,U+2116;
+  src:url(./fonts/names.woff2) format('woff2');
 }
 :root {
   --ink:#172739; --rose:#24495a; --deep:#102e3e; --muted:#495969;
@@ -19,7 +18,7 @@ body {font-size:16px; background:var(--paper)}
   padding-top:calc(55svh + 42px);
 }
 .wings,.shade,#lights {position:absolute;inset:0;pointer-events:none}
-.wings {z-index:-3;background:url('./images/terrace.jpg') center top / 100% 100% no-repeat}
+.wings {z-index:-3;background:url('./images/terrace.webp') center top / 100% 100% no-repeat}
 #film {
   position:absolute;z-index:-2;top:0;width:min(100%,61svh);height:100%;left:50%;
   transform:translateX(-50%);object-fit:cover;object-position:50% 24%;
@@ -89,7 +88,7 @@ h1 {font-size:clamp(38px,min(7.7svh,7vw),100px);letter-spacing:-.036em;line-heig
 #filmError {font-size:14px}
 #filmError a {text-decoration:underline}
 .failed #film {display:none}
-.failed {background:#121e2c url('./images/together.jpg') center 26% / auto 100% no-repeat}
+.failed {background:#121e2c url('./images/together.webp') center 26% / auto 100% no-repeat}
 .failed .wings {display:none}
 .invitation {
   --brass:#a57240;

@@ -13,11 +13,12 @@
   <meta property="og:description" content="Будем счастливы провести этот день вместе с вами.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://kvaigoyn.github.io/wedding-demo/images/couple.jpg">
+  <link rel="preload" as="image" href="./images/opening.webp" fetchpriority="high">
   <link rel="icon" href="./images/mark.svg">
   <link rel="preload" href="./fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/great-vibes-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./invitation.css">
+  <link rel="preload" href="./fonts/names.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./base.css?v=2">
+  <link rel="stylesheet" href="./invitation.css?v=2">
   <script type="application/json" id="data">{"greeting":"Дорогой вайбкодер и бармен Илюха!","guests":["Илюха"],"answers":null,"event":{"date":"","deadline":"","time":"15:45","zone":"Europe/Moscow","address":"","venue":"","hint":"","route":"","dress":"","palette":[],"wishes":true,"album":"","agenda":[{"time":"17:00","name":"Сбор"},{"time":"18:00","name":"Основная часть"},{"time":"19:00","name":"Туса"}]},"drinkLimit":1000}</script>
   <script defer src="./invitation.js"></script>
   <script defer src="./moments.js"></script>
@@ -39,7 +40,7 @@
   <main>
     <section class="film" id="opening" aria-label="Свадебное приглашение">
       <div class="wings" aria-hidden="true"></div>
-      <video id="film" playsinline preload="auto" poster="./images/opening.jpg" src="./invitation.mp4" aria-label="Евгений стучит в экран, Светлана запрыгивает ему на спину"></video>
+      <video id="film" playsinline preload="auto" poster="./images/opening.webp" src="./invitation.mp4?v=2" aria-label="Евгений стучит в экран, Светлана запрыгивает ему на спину"></video>
       <div class="shade" aria-hidden="true"></div>
       <div id="lights" aria-hidden="true"></div>
       <svg id="knock" viewBox="-110 -110 220 220" aria-hidden="true">
@@ -50,7 +51,7 @@
       <button id="playback" class="player" aria-label="Воспроизвести приглашение" hidden><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
       <button id="audio" class="player" aria-label="Выключить звук" hidden><svg class="icon" aria-hidden="true"><use href="#sound"/></svg></button>
       <div class="words">
-        <h1 id="hello"></h1>
+        <h1 id="hello">Дорогой вайбкодер и бармен Илюха!</h1>
         <p>Приглашаем вас на нашу свадьбу!</p>
         <p class="names">Евгений и Светлана
           <svg id="signature" viewBox="0 0 240 36" aria-hidden="true">
@@ -58,7 +59,7 @@
             <circle r="2.3"/>
           </svg>
         </p>
-        <p id="filmError" role="alert" hidden>Не удалось запустить видео. <a href="./invitation.mp4">Открыть ролик</a></p>
+        <p id="filmError" role="alert" hidden>Не удалось запустить видео. <a href="./invitation.mp4?v=2">Открыть ролик</a></p>
       </div>
       <a href="#details" id="down" aria-label="Детали свадьбы"><svg class="icon" viewBox="0 0 30 20" aria-hidden="true"><path d="m4 5 11 10L26 5"/></svg></a>
       <div class="track" aria-hidden="true"><div id="progress"></div></div>
@@ -68,7 +69,7 @@
         <section id="occasion" aria-labelledby="when">
           <div class="portrait" aria-hidden="true">
             <svg class="icon"><use href="#branch"/></svg>
-            <img alt="" src="./images/couple.jpg" width="100" height="100">
+            <img alt="" src="./images/portrait.webp" decoding="async" loading="lazy" fetchpriority="low" width="100" height="100">
             <svg class="icon"><use href="#branch"/></svg>
           </div>
           <h2 id="when"><span id="weddingDate"></span> <span>в&nbsp;<time id="time"></time></span></h2>
@@ -121,6 +122,6 @@
       </div>
     </div>
   </main>
-  <noscript>Включите JavaScript для просмотра деталей и заполнения анкеты. <a href="./invitation.mp4">Открыть приглашение</a></noscript>
+  <noscript>Включите JavaScript для просмотра деталей и заполнения анкеты. <a href="./invitation.mp4?v=2">Открыть приглашение</a></noscript>
 </body>
 </html>
