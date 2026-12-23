@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Евгений и Светлана · Приглашение на свадьбу</title>
+  <meta name="description" content="Евгений и Светлана приглашают вас на свадьбу.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#111e2a">
+  <meta property="og:title" content="Евгений и Светлана · Приглашение на свадьбу">
+  <meta property="og:description" content="Будем счастливы провести этот день вместе с вами.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kvaigoyn.github.io/wedding-demo/images/couple.jpg">
+  <link rel="icon" href="./images/mark.svg">
+  <link rel="preload" href="./fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/great-vibes-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./invitation.css">
+  <script type="application/json" id="data">{"greeting":"Дорогой вайбкодер и бармен Илюха!","guests":["Илюха"],"answers":null,"event":{"date":"","deadline":"","time":"15:45","zone":"Europe/Moscow","address":"","venue":"","hint":"","route":"","dress":"","palette":[],"wishes":true,"album":"","agenda":[{"time":"17:00","name":"Сбор"},{"time":"18:00","name":"Основная часть"},{"time":"19:00","name":"Туса"}]},"drinkLimit":1000}</script>
+  <script defer src="./invitation.js"></script>
+  <script defer src="./moments.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reply">Перейти к ответу</a>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3.25"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 7"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="m3 9 4 0 5-4v14l-5-4H3ZM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8.5a5 5 0 0 1 0 7M19 5a9.3 9.3 0 0 1 0 14"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="heart" viewBox="0 0 46 36"><path d="M24 33C18 27-1 18 3 8c5-12 18-3 19 6C27 3 39-2 42 5c4 11-17 22-24 29"/></symbol>
+    <symbol id="letter" viewBox="0 0 32 32"><rect x="2.5" y="6" width="27" height="20" rx="3"/><path d="m3.5 7.5 10 9q2.5 2.2 5 0l10-9m-25 17 8-8m17 8-8-8"/></symbol>
+    <symbol id="tulip" viewBox="0 0 32 32"><path d="M16 28V15C8 15 9 6 9 3q5 1 7 6 2-5 7-6c0 3 1 12-7 12Zm-3-10 3-4 3 4m-3 23Q6 28 4 17q10 3 12 11 2-8 12-11-2 11-12 11Z"/></symbol>
+    <symbol id="branch" viewBox="0 0 76 40"><path d="M2 25q42 7 71-12M55 22q3-14 15-17-5 12-15 17ZM39 26q5-13 13-14-3 10-13 14ZM25 27q1-8 9-9-3 7-9 9Zm21-2q12 11 24 6-10-8-24-6Zm-20 2q6 10 18 9-3-6-18-9Z"/></symbol>
+  </svg>
+  <main>
+    <section class="film" id="opening" aria-label="Свадебное приглашение">
+      <div class="wings" aria-hidden="true"></div>
+      <video id="film" playsinline preload="auto" poster="./images/opening.jpg" src="./invitation.mp4" aria-label="Евгений стучит в экран, Светлана запрыгивает ему на спину"></video>
+      <div class="shade" aria-hidden="true"></div>
+      <div id="lights" aria-hidden="true"></div>
+      <svg id="knock" viewBox="-110 -110 220 220" aria-hidden="true">
+        <circle r="55"/>
+        <path d="M-68 -11q-6-4-23-4M-56 -37l-22-21M-40 -54l-6-15M14 -62l6-29M38 -58l7-9M62 15l34 13M60 33l12 9M-9 68l-3 17M-43 60l-20 23"/>
+        <path fill="#fff9dd" stroke="none" d="M63-71q0 17 12 17-12 0-12 17 0-17-12-17 12 0 12-17ZM34 58q0 11 8 11-8 0-8 11 0-11-8-11 8 0 8-11ZM-78 20q0 13 9 13-9 0-9 13 0-13-9-13 9 0 9-13Z"/>
+      </svg>
+      <button id="playback" class="player" aria-label="Воспроизвести приглашение" hidden><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+      <button id="audio" class="player" aria-label="Выключить звук" hidden><svg class="icon" aria-hidden="true"><use href="#sound"/></svg></button>
+      <div class="words">
+        <h1 id="hello"></h1>
+        <p>Приглашаем вас на нашу свадьбу!</p>
+        <p class="names">Евгений и Светлана
+          <svg id="signature" viewBox="0 0 240 36" aria-hidden="true">
+            <path pathLength="1" d="M5 19C45 0 96 10 117 28C149 8 128 -3 120 14C115 -4 93 9 123 28C144 10 195 0 235 19"/>
+            <circle r="2.3"/>
+          </svg>
+        </p>
+        <p id="filmError" role="alert" hidden>Не удалось запустить видео. <a href="./invitation.mp4">Открыть ролик</a></p>
+      </div>
+      <a href="#details" id="down" aria-label="Детали свадьбы"><svg class="icon" viewBox="0 0 30 20" aria-hidden="true"><path d="m4 5 11 10L26 5"/></svg></a>
+      <div class="track" aria-hidden="true"><div id="progress"></div></div>
+    </section>
+    <div class="paper" id="details">
+      <div class="invitation">
+        <section id="occasion" aria-labelledby="when">
+          <div class="portrait" aria-hidden="true">
+            <svg class="icon"><use href="#branch"/></svg>
+            <img alt="" src="./images/couple.jpg" width="100" height="100">
+            <svg class="icon"><use href="#branch"/></svg>
+          </div>
+          <h2 id="when"><span id="weddingDate"></span> <span>в&nbsp;<time id="time"></time></span></h2>
+          <p id="countdown" hidden></p>
+          <div class="place">
+            <h3 id="venue" hidden></h3>
+            <p id="address" hidden></p>
+            <p id="hint" hidden></p>
+            <p id="pending" hidden></p>
+            <a class="textLink" target="_blank" rel="noopener noreferrer" id="route" hidden>Построить маршрут<svg class="icon"><use href="#go"/></svg></a>
+          </div>
+          <div id="agenda" class="part" hidden></div>
+          <div id="dresscode" class="part" hidden>
+            <h3>Дресс-код</h3>
+            <p id="dress"></p>
+            <ul id="palette"></ul>
+          </div>
+          <div id="wishes" class="part">
+            <h3>О подарках</h3>
+            <p><svg class="icon" aria-hidden="true"><use href="#letter"/></svg><span>Мы мечтаем о свадебном путешествии и будем рады подарку в&nbsp;конверте.</span></p>
+            <p><svg class="icon" aria-hidden="true"><use href="#tulip"/></svg><span>А вместо букета — подписке на цветы. Активируем её, когда вернёмся из поездки.</span></p>
+          </div>
+          <div id="photos" class="part" hidden>
+            <a class="textLink" target="_blank" rel="noopener noreferrer" id="album">Добавить фото и видео<svg class="icon"><use href="#go"/></svg></a>
+            <img alt="QR-код свадебного альбома" id="qr" hidden width="140" height="140">
+          </div>
+        </section>
+        <section id="reply" aria-labelledby="answerTitle">
+          <div class="break" aria-hidden="true"><svg class="icon"><use href="#heart"/></svg></div>
+          <h2 id="answerTitle">Вы с нами?</h2>
+          <p id="deadline" hidden></p>
+          <form id="form" novalidate autocomplete="off">
+            <div id="people"></div>
+            <button type="submit" class="button primary" id="submit" aria-describedby="localInfo"><svg class="icon" aria-hidden="true"><use href="#letter"/></svg><span>Проверить ответ</span></button>
+            <p id="localInfo">В демоверсии ответ виден только вам.</p>
+            <button type="button" class="textLink" id="cancel" hidden>Отмена</button>
+          </form>
+          <div id="saved" hidden>
+            <svg class="receipt icon" viewBox="0 0 92 70" aria-hidden="true">
+              <path d="M16 32 43 12q3-2 6 0l27 20" fill="#efe0c8"/>
+              <g class="note"><rect x="24" y="5" width="44" height="49" rx="4" fill="#fffdf8"/><path d="m37 22 6 6 12-13" stroke-width="2.8" stroke="#24495a"/></g>
+              <path d="m16 32 28 16q2 1 4 0l28-16v27q0 5-5 5H21q-5 0-5-5ZM18 62l21-16m35 16L53 46" fill="#faecd5"/>
+              <path class="shine" d="M7 29v-8m-4 4h8m70-11V2m-6 6h12m0 34v-6m-3 3h6"/>
+            </svg>
+            <h3 tabindex="-1" id="thanks">Ваш ответ</h3>
+            <div id="summary"></div>
+            <button type="button" class="textLink" id="edit">Изменить ответ</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <noscript>Включите JavaScript для просмотра деталей и заполнения анкеты. <a href="./invitation.mp4">Открыть приглашение</a></noscript>
+</body>
+</html>
